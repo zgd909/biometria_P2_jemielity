@@ -120,7 +120,7 @@ def unroll_iris(gray: np.ndarray, cx: int, cy: int, r_pupil: int, r_iris: int) -
 
 # ---- SEKCJA 2 ----
 
-GABOR_F           = 10.0   # czestotliwosc falki Gabora; sigma = 1/2*pi*f
+GABOR_F           = 3   # czestotliwosc falki Gabora; sigma = 1/2*pi*f
 N_BANDS           = 8      # liczba pasow radialnych
 N_ANGULAR         = 128    # probek katowych na pas 
 HAMMING_THRESHOLD = 0.2467   # HD < prog -> ta sama osoba
