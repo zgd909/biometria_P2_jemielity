@@ -12,7 +12,6 @@ OUT_ROWS = 64
 
 
 def to_grayscale(bgr: np.ndarray) -> np.ndarray:
-    # konwersja do skali szarosci wspolczynnikami ITU-R 601
     b = bgr[:, :, 0].astype(np.float32)
     g = bgr[:, :, 1].astype(np.float32)
     r = bgr[:, :, 2].astype(np.float32)
@@ -25,7 +24,6 @@ def mean_intensity(gray: np.ndarray) -> float:
 
 
 def binarize(gray: np.ndarray, threshold: float) -> np.ndarray:
-    # binaryzacja: piksele ciemniejsze niz prog -> 255, reszta -> 0
     return np.where(gray < threshold, np.uint8(255), np.uint8(0))
 
 
@@ -104,7 +102,7 @@ def detect_iris_radius(gray: np.ndarray, cx: int, cy: int, rp: int) -> int:
 
 
 def unroll_iris(gray: np.ndarray, cx: int, cy: int, r_pupil: int, r_iris: int) -> np.ndarray:
-    # rozwinięcie teczowki do prostokata: model gumoweej plachty Daugmana
+    # rozwinięcie teczowki do prostokata
     h, w = gray.shape
     thetas  = np.linspace(0.0, 2.0 * np.pi, OUT_COLS, endpoint=False, dtype=np.float32)
     r_norms = np.linspace(0.0, 1.0, OUT_ROWS, dtype=np.float32)
@@ -124,7 +122,7 @@ def unroll_iris(gray: np.ndarray, cx: int, cy: int, r_pupil: int, r_iris: int) -
 
 GABOR_F           = 10.0   # czestotliwosc falki Gabora; sigma = 1/2*pi*f
 N_BANDS           = 8      # liczba pasow radialnych
-N_ANGULAR         = 128    # probek katowych na pas (= liczba falek)
+N_ANGULAR         = 128    # probek katowych na pas 
 HAMMING_THRESHOLD = 0.2467   # HD < prog -> ta sama osoba
 
 
@@ -161,7 +159,7 @@ def encode_gabor_band(signal: np.ndarray, f: float = GABOR_F) -> np.ndarray:
         signal = np.interp(np.linspace(0, len(signal) - 1, N_ANGULAR),
                            np.arange(len(signal)), signal)
     xi    = np.arange(N_ANGULAR, dtype=float)
-    sigma = 0.5 * np.pi * f          # sigma = 1/2*pi*f (uwaga 1 w specyfikacji)
+    sigma = 0.5 * np.pi * f          # sigma = 1/2*pi*f
 
     xk  = xi[:, None]
     xi_ = xi[None, :]
